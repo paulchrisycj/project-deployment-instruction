@@ -20,13 +20,15 @@ This guide walks you through connecting to your assigned server, installing the 
 
 ## 1. Server Assignments
 
-| Name      | IP Address        |
-| --------- | ----------------- |
-| Shen Yang | `188.166.229.255` |
-| Kenneth   | `167.71.220.58`   |
-| Orient    | `159.223.76.97`   |
-| Peter     | `188.166.190.202` |
-| Dominic   | `209.97.169.160`  |
+| Name      | IP Address (for SSH)   | Subdomain                      |
+| --------- | ---------------------- | ------------------------------ |
+| Shen Yang | `188.166.229.255`      | `b16-shenyang.mak3r.dev`       |
+| Kenneth   | `167.71.220.58`        | `b16-kenneth.mak3r.dev`        |
+| Orient    | `159.223.76.97`        | `b16-orient.mak3r.dev`         |
+| Peter     | `188.166.190.202`      | `b16-peter.mak3r.dev`          |
+| Dominic   | `209.97.169.160`       | `b16-dominic.mak3r.dev`        |
+
+> **Note:** Use the **IP address** for SSH connections. Use the **subdomain** for accessing your deployed application in the browser (HTTPS is handled automatically).
 
 ---
 
@@ -250,7 +252,7 @@ sudo systemctl enable nginx
 
 **Verify Nginx is running:**
 
-Visit `http://<your-server-ip>` in your browser. You should see the Nginx welcome page.
+Visit `https://<your-subdomain>` in your browser (e.g., `https://b16-shenyang.mak3r.dev`). You should see the Nginx welcome page.
 
 ---
 
@@ -416,7 +418,7 @@ Paste the following:
 ```nginx
 server {
     listen 80;
-    server_name <your-server-ip>;
+    server_name <your-subdomain>;
 
     location / {
         proxy_pass http://localhost:3000;
@@ -429,7 +431,7 @@ server {
 }
 ```
 
-Replace `<your-server-ip>` with your assigned IP address.
+Replace `<your-subdomain>` with your assigned subdomain from the table above (e.g., `b16-shenyang.mak3r.dev`).
 
 **Enable the configuration:**
 
@@ -448,7 +450,7 @@ Paste the following:
 ```nginx
 server {
     listen 80;
-    server_name <your-server-ip>;
+    server_name <your-subdomain>;
 
     # Serve React static build files
     root /root/app/frontend/dist;
@@ -464,7 +466,7 @@ Your Express backend runs separately on port `3000`. You can access it directly 
 
 > **Note:** Make sure your Express app is configured to listen on port `3000` (check your `.env` or app configuration).
 
-Replace `<your-server-ip>` with your assigned IP address.
+Replace `<your-subdomain>` with your assigned subdomain from the table above (e.g., `b16-shenyang.mak3r.dev`).
 
 **Enable the configuration:**
 
@@ -485,7 +487,7 @@ Paste the following:
 ```nginx
 server {
     listen 80;
-    server_name <your-server-ip>;
+    server_name <your-subdomain>;
 
     location / {
         proxy_pass http://localhost:3000;
@@ -498,7 +500,7 @@ server {
 }
 ```
 
-Replace `<your-server-ip>` with your assigned IP address.
+Replace `<your-subdomain>` with your assigned subdomain from the table above (e.g., `b16-shenyang.mak3r.dev`).
 
 **Enable the configuration:**
 
@@ -570,7 +572,7 @@ pm2 save
 
 ### Verify Your Application
 
-Visit `http://<your-server-ip>` in your browser to see your application running.
+Visit `https://<your-subdomain>` in your browser (e.g., `https://b16-shenyang.mak3r.dev`) to see your application running.
 
 ---
 
